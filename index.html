@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NETADOL BANK – The Largest Banking System</title>
+  <style>
+    /* ==== Reset & Base ==== */
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Segoe UI',Arial,sans-serif; background:#f5f8fc; color:#333; line-height:1.6; }
+    a { text-decoration:none; color:inherit; }
+
+    /* ==== Colours ==== */
+    :root {
+      --primary:#003087;   /* deep navy */
+      --accent:#ffb400;    /* gold */
+      --light:#f8f9fa;
+      --dark:#212529;
+      --success:#28a745;
+      --danger:#dc3545;
+    }
+
+    /* ==== Layout ==== */
+    header { background:var(--primary); color:white; padding:1rem 2rem; position:sticky; top:0; z-index:100; box-shadow:0 2px 8px rgba(0,0,0,.1); }
+    header .container { display:flex; justify-content:space-between; align-items:center; max-width:1400px; margin:auto; }
+    header h1 { font-size:1.6rem; font-weight:600; }
+    nav { display:flex; gap:1.5rem; }
+    nav a, nav button { color:white; font-weight:500; cursor:pointer; }
+    nav button { background:none; border:none; font-size:1rem; }
+
+    main { max-width:1400px; margin:auto; padding:2rem 1rem; }
+    .hero { background:linear-gradient(135deg, var(--primary) 0%, #004d99 100%); color:white; text-align:center; padding:5rem 2rem; border-radius:0 0 20px 20px; }
+    .hero h2 { font-size:3rem; margin-bottom:1rem; }
+    .hero p { font-size:1.3rem; max-width:800px; margin:auto; }
+
+    .section { padding:3rem 0; }
+    .card { background:white; border-radius:12px; padding:2rem; margin-bottom:2rem; box-shadow:0 4px 15px rgba(0,0,0,.05); }
+    .grid { display:grid; gap:2rem; }
+    @media (min-width:768px) { .grid { grid-template-columns:repeat(2,1fr); } }
+    @media (min-width:1024px) { .grid { grid-template-columns:repeat(3,1fr); } }
+
+    .btn { display:inline-block; padding:0.75rem 1.5rem; border-radius:6px; font-weight:600; cursor:pointer; transition:.3s; text-align:center; }
+    .btn-primary { background:var(--accent); color:var(--dark); }
+    .btn-primary:hover { background:#e0a800; }
+    .btn-outline { border:2px solid var(--accent); color:var(--accent); background:transparent; }
+    .btn-outline:hover { background:var(--accent); color:var(--dark); }
+
+    footer { background:var(--dark); color:#ccc; padding:3rem 1rem; text-align:center; font-size:0.9rem; }
+    footer a { color:var(--accent); }
+
+    /* ==== Forms ==== */
+    input, select, button { width:100%; padding:0.75rem; margin:0.5rem 0; border:1px solid #ccc; border-radius:6px; font-size:1rem; }
+    button { background:var(--primary); color:white; font-weight:600; cursor:pointer; }
+    button:hover { background:#00205b; }
+
+    /* ==== Modals ==== */
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); justify-content:center; align-items:center; z-index:1000; }
+    .modal.active { display:flex; }
+    .modal-content { background:white; width:90%; max-width:420px; border-radius:12px; padding:2rem; position:relative; }
+    .close { position:absolute; top:12px; right:16px; font-size:1.8rem; cursor:pointer; color:#aaa; }
+    .close:hover { color:#000; }
+
+    /* ==== Cookie Banner ==== */
+    #cookie-banner { position:fixed; bottom:0; left:0; right:0; background:#1a1a1a; color:white; padding:1rem; text-align:center; z-index:2000; font-size:0.95rem; }
+    #cookie-banner button { background:var(--accent); color:var(--dark); margin-left:1rem; padding:0.5rem 1rem; border:none; border-radius:4px; cursor:pointer; }
+
+    /* ==== Dashboard ==== */
+    .balance { font-size:2.2rem; font-weight:700; color:var(--primary); }
+    table { width:100%; border-collapse:collapse; margin-top:1rem; }
+    th, td { padding:0.85rem; text-align:left; border-bottom:1px solid #eee; }
+    .positive { color:var(--success); }
+    .negative { color:var(--danger); }
+
+    /* ==== Responsive ==== */
+    @media (max-width:600px) {
+      .hero h2 { font-size:2rem; }
+      .hero p { font-size:1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cookie Banner -->
+  <div id="cookie-banner">
+    We use cookies to enhance your experience. 
+    <button id="accept-cookies">Accept</button>
+    <button id="decline-cookies">Decline</button>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <h1>NETADOL BANK</h1>
+      <nav id="nav-auth">
+        <a href="#login" id="login-btn">Login</a>
+        <a href="#signup" id="signup-btn">Sign Up</a>
+      </nav>
+      <nav id="nav-user" style="display:none;">
+        <span id="welcome-user"></span>
+        <button id="logout-btn">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>Welcome to the Largest Banking System</h2>
+    <p>Secure, fast, and global – manage your finances with NETADOL BANK anytime, anywhere.</p>
+    <div style="margin-top:2rem;">
+      <a href="#signup" class="btn btn-primary">Open Account</a>
+      <a href="#login" class="btn btn-outline" style="margin-left:1rem;">Login</a>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main id="page-content">
+
+    <!-- Home Page -->
+    <div id="home" class="section">
+      <div class="grid">
+        <div class="card">
+          <h3>Personal Banking</h3>
+          <p>Checking, savings, loans – everything you need for daily finance.</p>
+          <a href="#services" class="btn btn-outline">Learn More</a>
+        </div>
+        <div class="card">
+          <h3>Business Solutions</h3>
+          <p>Merchant services, payroll, corporate cards for enterprises.</p>
+          <a href="#services" class="btn btn-outline">Explore</a>
+        </div>
+        <div class="card">
+          <h3>Investments</h3>
+          <p>Stocks, bonds, mutual funds – grow your wealth safely.</p>
+          <a href="#services" class="btn btn-outline">Start Investing</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services -->
+    <div id="services" class="section" style="display:none;">
+      <h2 style="text-align:center; margin-bottom:2rem;">Our Services</h2>
+      <div class="grid">
+        <div class="card">Online Banking</div>
+        <div class="card">Mobile App</div>
+        <div class="card">24/7 Support</div>
+        <div class="card">International Transfers</div>
+        <div class="card">Credit Cards</div>
+        <div class="card">Insurance</div>
+      </div>
+    </div>
+
+    <!-- About -->
+    <div id="about" class="section" style="display:none;">
+      <div class="card">
+        <h2>About NETADOL BANK</h2>
+        <p>Founded in 1995, NETADOL BANK is a global leader with over 50 million customers across 120 countries. We combine cutting‑edge technology with trusted financial expertise.</p>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div id="contact" class="section" style="display:none;">
+      <div class="card">
+        <h2>Contact Us</h2>
+        <p>Email: support@netadol.com<br>Phone: +1 (800) 555‑BANK<br>Address: 123 Finance Ave, New York, NY</p>
+      </div>
+    </div>
+
+    <!-- Dashboard (User) -->
+    <div id="dashboard" class="section" style="display:none;">
+      <div class="card">
+        <h2>Account Overview</h2>
+        <p>Balance: <span class="balance" id="balance">€0.00</span></p>
+      </div>
+
+      <div class="card">
+        <h3>Quick Transfer</h3>
+        <input type="text" id="recipient" placeholder="Recipient username" />
+        <input type="number" id="amount" step="0.01" placeholder="Amount (€)" />
+        <button id="transfer-btn">Send Money</button>
+        <p id="transfer-msg"></p>
+      </div>
+
+      <div class="card">
+        <h3>Recent Transactions</h3>
+        <table id="tx-table">
+          <thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>With</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Profile</h3>
+        <p>Username: <span id="profile-user"></span></p>
+        <button id="change-pw-btn">Change Password</button>
+      </div>
+    </div>
+
+    <!-- FAQ, Terms, Privacy (static) -->
+    <div id="faq" class="section" style="display:none;">
+      <div class="card"><h2>FAQ</h2><p>Q: How do I reset my password? A: Use "Forgot Password" on login.</p></div>
+    </div>
+    <div id="terms" class="section" style="display:none;">
+      <div class="card"><h2>Terms of Service</h2><p>By using NETADOL BANK, you agree to our terms...</p></div>
+    </div>
+    <div id="privacy" class="section" style="display:none;">
+      <div class="card"><h2>Privacy Policy</h2><p>We protect your data with bank‑grade encryption.</p></div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 NETADOL BANK. All rights reserved.</p>
+    <p>
+      <a href="#faq">FAQ</a> |
+      <a href="#terms">Terms</a> |
+      <a href="#privacy">Privacy</a> |
+      <a href="#contact">Contact</a>
+    </p>
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="login-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" data-target="login-modal">x</span>
+      <h2>Login</h2>
+      <input type="text" id="login-username" placeholder="Username" />
+      <input type="password" id="login-password" placeholder="Password" />
+      <button id="login-submit">Login</button>
+      <p style="margin-top:1rem; font-size:0.9rem;">Demo: <strong>demo / demo123</strong></p>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div id="signup-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" data-target="signup-modal">x</span>
+      <h2>Sign Up</h2>
+      <input type="text" id="signup-username" placeholder="Username" />
+      <input type="password" id="signup-password" placeholder="Password" />
+      <input type="password" id="signup-confirm" placeholder="Confirm Password" />
+      <button id="signup-submit">Create Account</button>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div id="pw-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" data-target="pw-modal">x</span>
+      <h2>Change Password</h2>
+      <input type="password" id="old-pw" placeholder="Current Password" />
+      <input type="password" id="new-pw" placeholder="New Password" />
+      <input type="password" id="new-pw2" placeholder="Confirm New Password" />
+      <button id="pw-submit">Update</button>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // ==== Local DB (localStorage) ====
+    const DB = {
+      users: JSON.parse(localStorage.getItem('netadol_users')) || [],
+      currentUser: null,
+      init() {
+        if (this.users.length === 0) {
+          this.users.push({ username: 'demo', password: 'demo123', balance: 5000.00, transactions: [] });
+          this.save();
+        }
+        this.loadSession();
+      },
+      save() { localStorage.setItem('netadol_users', JSON.stringify(this.users)); },
+      findUser(u) { return this.users.find(x => x.username === u); },
+      addUser(u) { this.users.push(u); this.save(); },
+      saveSession() { localStorage.setItem('netadol_session', JSON.stringify(this.currentUser)); },
+      loadSession() {
+        const s = localStorage.getItem('netadol_session');
+        if (s) this.currentUser = JSON.parse(s);
+      },
+      logout() { this.currentUser = null; localStorage.removeItem('netadol_session'); }
+    };
+
+    // ==== Cookie Consent ====
+    const cookieBanner = document.getElementById('cookie-banner');
+    if (localStorage.getItem('cookies_accepted') === 'true') cookieBanner.style.display = 'none';
+    document.getElementById('accept-cookies').onclick = () => { localStorage.setItem('cookies_accepted','true'); cookieBanner.style.display='none'; };
+    document.getElementById('decline-cookies').onclick = () => { localStorage.setItem('cookies_accepted','false'); cookieBanner.style.display='none'; };
+
+    // ==== Navigation ====
+    const pages = ['home','services','about','contact','dashboard','faq','terms','privacy'];
+    function showPage(id) {
+      pages.forEach(p => document.getElementById(p).style.display = p===id ? 'block' : 'none');
+      window.scrollTo(0,0);
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.onclick = (e) => {
+        const target = a.getAttribute('href').slice(1);
+        if (target === 'login' || target === 'signup') return;
+        e.preventDefault();
+        showPage(target);
+      };
+    });
+
+    // ==== Modal Controls ====
+    function openModal(id) { document.getElementById(id).classList.add('active'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+    document.querySelectorAll('.close').forEach(c => c.onclick = () => closeModal(c.dataset.target));
+    window.onclick = e => { if (e.target.classList.contains('modal')) closeModal(e.target.id); };
+
+    // ==== Auth ====
+    document.getElementById('login-btn').onclick = () => openModal('login-modal');
+    document.getElementById('signup-btn').onclick = () => openModal('signup-modal');
+
+    document.getElementById('login-submit').onclick = () => {
+      const u = document.getElementById('login-username').value.trim();
+      const p = document.getElementById('login-password').value;
+      const user = DB.findUser(u);
+      if (user && user.password === p) {
+        DB.currentUser = user; DB.saveSession(); closeModal('login-modal'); initUser();
+      } else alert('Invalid credentials');
+    };
+
+    document.getElementById('signup-submit').onclick = () => {
+      const u = document.getElementById('signup-username').value.trim();
+      const p1 = document.getElementById('signup-password').value;
+      const p2 = document.getElementById('signup-confirm').value;
+      if (!u || !p1) return alert('Fill all fields');
+      if (p1 !== p2) return alert('Passwords do not match');
+      if (DB.findUser(u)) return alert('Username taken');
+      const nu = { username:u, password:p1, balance:1000.00, transactions:[] };
+      DB.addUser(nu); DB.currentUser = nu; DB.saveSession(); closeModal('signup-modal'); initUser();
+    };
+
+    document.getElementById('logout-btn').onclick = () => { DB.logout(); showAuth(); showPage('home'); };
+
+    // ==== User UI ====
+    function initUser() {
+      document.getElementById('nav-auth').style.display = 'none';
+      document.getElementById('nav-user').style.display = 'flex';
+      document.getElementById('welcome-user').textContent = `Hi, ${DB.currentUser.username}!`;
+      document.getElementById('profile-user').textContent = DB.currentUser.username;
+      showPage('dashboard');
+      updateDashboard();
+    }
+    function showAuth() {
+      document.getElementById('nav-auth').style.display = 'flex';
+      document.getElementById('nav-user').style.display = 'none';
+    }
+
+    // ==== Dashboard ====
+    function updateDashboard() {
+      const u = DB.currentUser;
+      document.getElementById('balance').textContent = `€${u.balance.toFixed(2)}`;
+      const tbody = document.querySelector('#tx-table tbody');
+      tbody.innerHTML = '';
+      u.transactions.slice(-10).reverse().forEach(t => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${t.date}</td><td>${t.type}</td>
+          <td class="${t.amount>0?'positive':'negative'}">€${Math.abs(t.amount).toFixed(2)}</td>
+          <td>${t.with||'-'}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('transfer-btn').onclick = () => {
+      const rec = document.getElementById('recipient').value.trim();
+      const amt = parseFloat(document.getElementById('amount').value);
+      const msg = document.getElementById('transfer-msg');
+      if (!rec || isNaN(amt) || amt<=0) return msg.textContent='Invalid input', msg.style.color='red';
+      if (amt > DB.currentUser.balance) return msg.textContent='Insufficient funds', msg.style.color='red';
+      const r = DB.findUser(rec);
+      if (!r) return msg.textContent='Recipient not found', msg.style.color='red';
+      if (rec === DB.currentUser.username) return msg.textContent='Cannot send to self', msg.style.color='red';
+
+      DB.currentUser.balance -= amt;
+      r.balance += amt;
+      const now = new Date().toLocaleString();
+      DB.currentUser.transactions.push({date:now, type:'sent', amount:-amt, with:rec});
+      r.transactions.push({date:now, type:'received', amount:amt, with:DB.currentUser.username});
+      DB.save(); updateDashboard();
+      msg.textContent='Transfer successful!'; msg.style.color='green';
+      document.getElementById('recipient').value=''; document.getElementById('amount').value='';
+    };
+
+    // ==== Change Password ====
+    document.getElementById('change-pw-btn').onclick = () => openModal('pw-modal');
+    document.getElementById('pw-submit').onclick = () => {
+      const old = document.getElementById('old-pw').value;
+      const n1 = document.getElementById('new-pw').value;
+      const n2 = document.getElementById('new-pw2').value;
+      if (old !== DB.currentUser.password) return alert('Current password wrong');
+      if (n1 !== n2) return alert('New passwords do not match');
+      DB.currentUser.password = n1; DB.save(); closeModal('pw-modal'); alert('Password updated');
+    };
+
+    // ==== Init ====
+    DB.init();
+    if (DB.currentUser) initUser();
+    else showPage('home');
+  </script>
+</body>
+</html>
